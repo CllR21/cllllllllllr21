@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Monitor kursów — Strona główna</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="container py-4">
+    <header class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h1 class="mb-0">Monitor kursów walut (Realtime)</h1>
+        <small class="text-muted">Porównanie kursów między dwoma źródłami — w tym Google Finance</small>
+      </div>
+      <nav>
+        <a class="nav-link link-gold" href="usd.html">USD → PLN</a>
+        <a class="nav-link link-gold" href="eur.html">EUR → PLN</a>
+        <a class="nav-link link-gold" href="gbp.html">GBP → PLN</a>
+        <a class="nav-link link-gold" href="calc.html">Kalkulator zysków</a>
+      </nav>
+    </header>
+
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5>O stronie</h5>
+        <p class="small text-muted">
+          Ten serwis monitoruje kursy walut w czasie rzeczywistym. Dla każdej waluty porównujemy wartości
+          pobrane z Google Finance (np. https://www.google.com/finance/quote/EUR-PLN) oraz z drugiego źródła (fallback).
+          Wyświetlamy wykres historyczny, prostą rekomendację (KUP / CZEKAJ) oraz pozwalamy na ustawienie interwału automatycznego odświeżania.
+        </p>
+        <ul>
+          <li>Źródło główne: Google Finance (pobierane i parsowane ze strony Google).</li>
+          <li>Fallback: exchangerate.host (używany, gdy parsing Google nie powiedzie się).</li>
+          <li>Powiadomienia przeglądarkowe i prosty symulator zysku na stronie Kalkulator.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <h5>Uwagi techniczne</h5>
+        <p class="small text-muted">
+          Google Finance nie udostępnia oficjalnego publicznego API — pobieranie ze strony to technika krucha i może wymagać
+          przeniesienia logiki na serwer w przyszłości. Jeśli chcesz, mogę запропонować реализацию серверного прокси для
+          стабильної работы.
+        </p>
+      </div>
+    </div>
+
+    <footer class="mt-4 text-muted">
+      Źródła danych: Google Finance (https://www.google.com/finance/) oraz exchangerate.host jako fallback.
+    </footer>
+  </div>
+</body>
+</html>
